@@ -1,0 +1,38 @@
+{
+  "name": "upcheck",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:web": "npm run dev --prefix web",
+    "dev:all": "npm run docker:up && concurrently -n api,web -c cyan,magenta \"npm run dev\" \"npm run dev:web\"",
+    "start": "node dist/index.js",
+    "build": "tsc && npm run build --prefix web",
+    "build:api": "tsc",
+    "build:web": "npm run build --prefix web",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.39.3",
+    "hono": "^4.7.4",
+    "ioredis": "^5.6.0",
+    "nanoid": "^5.1.0",
+    "postgres": "^3.4.5",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "concurrently": "^9.1.2",
+    "drizzle-kit": "^0.30.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5"
+  }
+}
